@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tabibi_postgres
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tabibi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tabibi_dev_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-tabibi}
+      TZ: Africa/Algiers
+    volumes:
+      - tabibi_pgdata:/var/lib/postgresql/data
+      - ./drizzle/init-extensions.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tabibi} -d ${POSTGRES_DB:-tabibi}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_preload_libraries=pg_stat_statements"
+      - "-c"
+      - "log_min_duration_statement=500"
+
+volumes:
+  tabibi_pgdata:
+    name: tabibi_pgdata

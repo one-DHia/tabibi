@@ -42,6 +42,21 @@ app.get('/dashboard', (_req, res) => {
   res.sendFile(path.join(clientDir, 'dashboard', 'index.html'));
 });
 
+// Page: Clinic CRM Demo & Secretary Desk
+app.get(['/crm', '/crm-demo', '/secretary'], (_req, res) => {
+  res.sendFile(path.join(clientDir, 'crm', 'index.html'));
+});
+
+// Page: Clinic & Doctor Profile
+app.get('/profile', (_req, res) => {
+  res.sendFile(path.join(clientDir, 'profile', 'index.html'));
+});
+
+// Page: Clinic Settings & Security
+app.get('/settings', (_req, res) => {
+  res.sendFile(path.join(clientDir, 'settings', 'index.html'));
+});
+
 // Page: WhatsApp Single-Use Appointment Tracking
 app.get('/r/:token', (_req, res) => {
   res.sendFile(path.join(clientDir, 'appointment', 'index.html'));

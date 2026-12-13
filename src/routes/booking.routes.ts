@@ -5,36 +5,32 @@ import { checkIpRateLimit } from '../config/rateLimit.js';
 import { isAppointmentPast } from '../utils/date.js';
 import { t } from '../i18n/index.js';
 import { SupportedLanguage } from '../types/i18n.types.js';
+import { DEMO_CABINETS, DemoCabinetSummary } from '../db/demoData.js';
 
 export const bookingRouter = Router();
 
-// Mock cabinet profile for demo / dev
-const defaultCabinet = {
-  id: 'cab-1',
-  slug: 'cabinet-el-chifa',
-  name: 'Cabinet Médical El Chifa',
-  specialty: 'Médecine Générale & Cardiologie',
-  address: '12 Rue Didouche Mourad, Alger',
-  phone: '0550 12 34 56',
-  openTime: '08:30',
-  closeTime: '16:30',
-  breakStart: '12:00',
-  breakEnd: '13:00',
-  slotDurationMinutes: 30,
-};
+function findCabinetBySlug(slug: string): DemoCabinetSummary {
+  return DEMO_CABINETS.find((c) => c.slug === slug) ?? DEMO_CABINETS[0];
+}
 
-bookingRouter.get('/api/cabinet/:slug', (_req: Request, res: Response) => {
-  res.json({ success: true, cabinet: defaultCabinet });
+bookingRouter.get('/api/cabinets', (_req: Request, res: Response) => {
+  res.json({ success: true, cabinets: DEMO_CABINETS });
+});
+
+bookingRouter.get('/api/cabinet/:slug', (req: Request, res: Response) => {
+  const cabinet = findCabinetBySlug(String(req.params.slug));
+  res.json({ success: true, cabinet });
 });
 
 bookingRouter.get('/api/cabinet/:slug/slots', (req: Request, res: Response) => {
+  const cabinet = findCabinetBySlug(String(req.params.slug));
   const deviceId = (req.query.deviceId as string) || '';
   const slots = generateDailySlots({
-    openTime: defaultCabinet.openTime,
-    closeTime: defaultCabinet.closeTime,
-    slotDurationMinutes: defaultCabinet.slotDurationMinutes,
-    breakStart: defaultCabinet.breakStart,
-    breakEnd: defaultCabinet.breakEnd,
+    openTime: cabinet.openTime,
+    closeTime: cabinet.closeTime,
+    slotDurationMinutes: cabinet.slotDurationMinutes,
+    breakStart: cabinet.breakStart,
+    breakEnd: cabinet.breakEnd,
     bookedTimes: new Set(),
     lockedSlots: new Map(),
     currentDeviceId: deviceId,
@@ -57,6 +53,7 @@ bookingRouter.post('/api/cabinet/:slug/lock', (req: Request, res: Response) => {
 
 bookingRouter.post('/api/cabinet/:slug/book', async (req: Request, res: Response) => {
   const slug = String(req.params.slug);
+  const cabinet = findCabinetBySlug(slug);
   const ip = req.ip || req.socket.remoteAddress || '127.0.0.1';
 
   if (!checkIpRateLimit(ip)) {
@@ -73,7 +70,7 @@ bookingRouter.post('/api/cabinet/:slug/book', async (req: Request, res: Response
   const result = await createAppointment(
     { cabinetSlug: slug, date, time, patientName, patientWhatsapp, deviceId },
     ip,
-    { name: defaultCabinet.name, address: defaultCabinet.address, phone: defaultCabinet.phone }
+    { name: cabinet.name, address: cabinet.address, phone: cabinet.phone }
   );
 
   res.json(result);

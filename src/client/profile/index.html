@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabibi — Profil Cabinet &amp; Médecin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/crm/style.css">
+</head>
+<body>
+  <div class="crm-shell">
+
+    <!-- Sidebar -->
+    <aside class="crm-sidebar">
+      <a href="/" class="brand-link">
+        <img src="/assets/logo-mark.svg" alt="Tabibi" width="38" height="38" />
+        <div>
+          <span class="brand-title">Tabibi</span>
+          <span class="brand-sub">Profil &amp; Équipe</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Navigation">
+        <a href="/crm" class="nav-item nav-link-item">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <line x1="16" x2="16" y1="2" y2="6"/>
+            <line x1="8" x2="8" y1="2" y2="6"/>
+            <line x1="3" x2="21" y1="10" y2="10"/>
+          </svg>
+          <span>Retour au CRM</span>
+        </a>
+        <a href="/profile" class="nav-item nav-link-item active">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Profil Cabinet &amp; Médecin</span>
+        </a>
+        <a href="/settings" class="nav-item nav-link-item">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+          <span>Paramètres</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="crm-main">
+      <header class="crm-topbar">
+        <div>
+          <h1>Profil Cabinet &amp; Médecin</h1>
+          <p class="topbar-meta">Champs protégés : saisie stricte lettres uniquement (noms/villes) et chiffres uniquement (téléphone/N° Ordre).</p>
+        </div>
+        <div id="saveBanner" class="badge badge-confirmed" hidden>
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>Modifications enregistrées</span>
+        </div>
+      </header>
+
+      <div class="crm-split">
+        <!-- Profil Cabinet -->
+        <section class="crm-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Profil du Cabinet</h2>
+              <p class="panel-sub">Informations affichées sur la page publique de réservation.</p>
+            </div>
+          </div>
+
+          <form id="cabinetProfileForm" class="modal-form">
+            <label>
+              <span>Nom du cabinet <small class="field-hint">(Texte uniquement)</small></span>
+              <input id="cabName" type="text" data-force-input="text-only" value="Cabinet Médical El Chifa" required />
+            </label>
+            <div class="form-row">
+              <label>
+                <span>Ville <small class="field-hint">(Texte uniquement)</small></span>
+                <input id="cabCity" type="text" data-force-input="text-only" value="Alger" required />
+              </label>
+              <label>
+                <span>Téléphone du cabinet <small class="field-hint">(Chiffres uniquement)</small></span>
+                <input id="cabPhone" type="tel" data-force-input="phone" value="+213 550 12 34 56" required />
+              </label>
+            </div>
+            <label>
+              <span>Spécialité principale <small class="field-hint">(Texte uniquement)</small></span>
+              <input id="cabSpecialty" type="text" data-force-input="text-only" value="Médecine Générale et Cardiologie" required />
+            </label>
+            <label>
+              <span>Adresse complète</span>
+              <input id="cabAddress" type="text" value="12 Rue Didouche Mourad, Alger Centre" required />
+            </label>
+            <div class="form-row">
+              <label>
+                <span>Ouverture</span>
+                <input id="cabOpen" type="time" value="08:30" required />
+              </label>
+              <label>
+                <span>Fermeture</span>
+                <input id="cabClose" type="time" value="16:30" required />
+              </label>
+            </div>
+            <button type="submit" class="btn-primary">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span>Enregistrer le cabinet</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Profil Médecin -->
+        <section class="crm-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Profil du Médecin</h2>
+              <p class="panel-sub">Identité professionnelle, N° Ordre des Médecins et durée par défaut.</p>
+            </div>
+          </div>
+
+          <form id="doctorProfileForm" class="modal-form">
+            <label>
+              <span>Nom complet du médecin <small class="field-hint">(Texte uniquement)</small></span>
+              <input id="docName" type="text" data-force-input="text-only" value="Dr. Karim Benali" required />
+            </label>
+            <div class="form-row">
+              <label>
+                <span>N° Ordre des Médecins <small class="field-hint">(Chiffres uniquement)</small></span>
+                <input id="docOrderNum" type="text" data-force-input="digits" value="1604892" required />
+              </label>
+              <label>
+                <span>Durée créneau (min) <small class="field-hint">(Chiffres uniquement)</small></span>
+                <input id="docDuration" type="text" data-force-input="digits" value="30" required />
+              </label>
+            </div>
+            <label>
+              <span>Spécialité médicale <small class="field-hint">(Texte uniquement)</small></span>
+              <input id="docSpecialty" type="text" data-force-input="text-only" value="Médecine Générale" required />
+            </label>
+            <label>
+              <span>Téléphone direct praticien <small class="field-hint">(Chiffres uniquement)</small></span>
+              <input id="docPhone" type="tel" data-force-input="phone" value="+213 551 90 22 11" required />
+            </label>
+            <label>
+              <span>Diplôme &amp; Université <small class="field-hint">(Texte uniquement)</small></span>
+              <input id="docDiploma" type="text" data-force-input="text-only" value="Doctorat en Médecine - Faculté d'Alger" />
+            </label>
+            <button type="submit" class="btn-primary">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Enregistrer le profil médecin</span>
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/profile/profile.js"></script>
+</body>
+</html>

@@ -50,7 +50,6 @@ Le projet s'organise selon une séparation stricte des responsabilités :
 src/
 ├── config/           # Paramètres système, variables d'environnement validées, limites
 ├── types/            # Contrats de données purs (interfaces et types stricts uniquement)
-├── database/         # Schémas, migrations et connecteurs d'accès aux données
 ├── services/         # Logique métier pure (indépendante du protocole web)
 ├── routes/           # Points d'entrée réseau (HTTP / API), aiguillage vers les services
 ├── utils/            # Petites fonctions pures et réutilisables (dates, formatage)
@@ -60,7 +59,7 @@ src/
 
 ### Règles de dépendance entre dossiers :
 * `types/` ne dépend de rien (pure définition).
-* `services/` dépend de `types/` et `database/`, mais ne sait rien de `routes/` ou de `client/`.
+* `services/` dépend de `types/`, mais ne sait rien de `routes/` ou de `client/`.
 * `routes/` ne fait aucun calcul métier : elle valide l'entrée, appelle un `service`, et renvoie la réponse.
 
 ---

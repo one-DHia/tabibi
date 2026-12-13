@@ -29,10 +29,6 @@ tabibi/
 │   │   ├── en.ts                   # Dictionnaire Anglais complet (115 lignes)
 │   │   └── index.ts                # Résolveur t() typé avec autocomplétion (45 lignes)
 │   │
-│   ├── database/
-│   │   ├── schema.sql              # Les 4 tables PostgreSQL Supabase avec index (66 lignes)
-│   │   └── supabase.ts             # Connecteur Supabase typé (23 lignes)
-│   │
 │   ├── services/
 │   │   ├── slotEngine.ts           # Moteur de génération des créneaux & verrou 15 min (68 lignes)
 │   │   ├── bookingService.ts       # Création de RDV, jetons sécurisés et annulations (100 lignes)
@@ -51,7 +47,7 @@ tabibi/
 │       │
 │       ├── auth/                   # Espace d'authentification praticien (/login, /signup, etc.)
 │       │   ├── index.html          # Vues Connexion, Inscription, Reset, Vérif email (104 lignes)
-│       │   ├── auth.ts             # Logique d'authentification Supabase (88 lignes)
+│       │   ├── auth.ts             # Logique d'authentification (88 lignes)
 │       │   └── style.css           # Thème formulaires médicaux (171 lignes)
 │       │
 │       ├── dashboard/              # Espace privé du cabinet (/dashboard)

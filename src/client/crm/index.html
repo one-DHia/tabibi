@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabibi CRM — Cabinet, Secrétariat &amp; Hôpital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/crm/style.css">
+</head>
+<body>
+  <div class="crm-shell">
+
+    <!-- Sidebar -->
+    <aside class="crm-sidebar">
+      <a href="/" class="brand-link">
+        <img src="/assets/logo-mark.svg" alt="Tabibi" width="38" height="38" />
+        <div>
+          <span class="brand-title">Tabibi</span>
+          <span class="brand-sub">CRM Médical Démo</span>
+        </div>
+      </a>
+
+      <!-- Organization Mode Switcher -->
+      <div class="cabinet-switcher">
+        <label for="orgModeSwitcher" class="switcher-label">Mode CRM</label>
+        <select id="orgModeSwitcher" class="switcher-select">
+          <option value="individual">Cabinet Individuel</option>
+          <option value="shared">Cabinet Partagé (Groupe)</option>
+          <option value="hospital">CRM Hôpital / Clinique</option>
+        </select>
+
+        <label for="cabinetSelect" class="switcher-label" style="margin-top:6px;">Établissement actif</label>
+        <select id="cabinetSelect" class="switcher-select"></select>
+
+        <a id="publicPageLink" href="/cabinet-el-chifa" target="_blank" class="public-link">
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" x2="21" y1="14" y2="3"/>
+          </svg>
+          <span>Voir la page publique</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigation CRM">
+        <button class="nav-item active" data-view="secretary" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 20a6 6 0 0 0-12 0"/>
+            <circle cx="12" cy="10" r="4"/>
+            <circle cx="12" cy="12" r="10"/>
+          </svg>
+          <span>CRM Secrétaire / Accueil</span>
+        </button>
+
+        <button class="nav-item" data-view="agenda" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <line x1="16" x2="16" y1="2" y2="6"/>
+            <line x1="8" x2="8" y1="2" y2="6"/>
+            <line x1="3" x2="21" y1="10" y2="10"/>
+          </svg>
+          <span>Agenda &amp; RDV</span>
+        </button>
+
+        <button class="nav-item" data-view="patients" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Patients</span>
+        </button>
+
+        <button class="nav-item" data-view="waitlist" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>Liste d’attente</span>
+        </button>
+
+        <button class="nav-item" data-view="security" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>WhatsApp &amp; Audit</span>
+        </button>
+
+        <div class="sidebar-divider"></div>
+
+        <a href="/profile" class="nav-item nav-link-item">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Profil Cabinet &amp; Médecin</span>
+        </a>
+
+        <a href="/settings" class="nav-item nav-link-item">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+          <span>Paramètres</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="db-pill">
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
+            <path d="M3 12a9 3 0 0 0 18 0"/>
+          </svg>
+          <span>PostgreSQL • Loi 18-07</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="crm-main">
+
+      <!-- Topbar -->
+      <header class="crm-topbar">
+        <div>
+          <div class="topbar-title-row">
+            <h1 id="crmCabinetTitle">Cabinet Médical El Chifa</h1>
+            <span id="orgModeBadge" class="badge badge-completed">Cabinet Individuel</span>
+          </div>
+          <p id="crmCabinetMeta" class="topbar-meta">Médecine Générale &amp; Cardiologie • 12 Rue Didouche Mourad, Alger Centre</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="btnNewAppointment" class="btn-primary" type="button">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>Nouveau RDV</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Strip -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon kpi-emerald" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2"/>
+              <line x1="16" x2="16" y1="2" y2="6"/>
+              <line x1="8" x2="8" y1="2" y2="6"/>
+              <line x1="3" x2="21" y1="10" y2="10"/>
+            </svg>
+          </div>
+          <div>
+            <span class="kpi-label">RDV confirmés</span>
+            <strong id="kpiConfirmed" class="kpi-value">0</strong>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon kpi-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+            </svg>
+          </div>
+          <div>
+            <span class="kpi-label">En salle d’attente</span>
+            <strong id="kpiCheckedIn" class="kpi-value">0</strong>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon kpi-amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div>
+            <span class="kpi-label">Liste d’attente</span>
+            <strong id="kpiWaitlist" class="kpi-value">0</strong>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon kpi-teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="kpi-label">Messages WhatsApp</span>
+            <strong id="kpiOutbox" class="kpi-value">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 0: CRM Secrétaire / Accueil (adapts to Individuel / Partagé / Hôpital) -->
+      <section id="view-secretary" class="crm-split">
+        <div class="crm-panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="secDeskTitle">Poste Secrétaire — Accueil &amp; File du Jour</h2>
+              <p id="secDeskSub" class="panel-sub">Enregistrez l’arrivée des patients et orientez-les vers le médecin.</p>
+            </div>
+          </div>
+
+          <div id="secResourcesStrip" class="resource-strip"></div>
+
+          <div class="table-wrap">
+            <table class="crm-table">
+              <thead>
+                <tr>
+                  <th>Heure</th>
+                  <th>Patient</th>
+                  <th id="secAssignCol">Médecin / Salle</th>
+                  <th>Accueil</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="secretaryQueueBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="crm-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Prise de RDV Express (Téléphone / Comptoir)</h2>
+              <p class="panel-sub">Saisie forcée : lettres uniquement pour le nom, chiffres uniquement pour le numéro.</p>
+            </div>
+          </div>
+
+          <form id="secQuickForm" class="modal-form">
+            <label>
+              <span>Nom complet du patient <small class="field-hint">(Texte uniquement)</small></span>
+              <input id="secPatientName" type="text" data-force-input="text-only" required placeholder="Ex: Riad Bouzid" />
+            </label>
+            <label>
+              <span>Numéro WhatsApp / Téléphone <small class="field-hint">(Chiffres uniquement)</small></span>
+              <input id="secPatientPhone" type="tel" data-force-input="phone" required placeholder="+213 550 44 33 22" />
+            </label>
+            <div class="form-row">
+              <label>
+                <span>Heure</span>
+                <input id="secTime" type="time" value="11:30" required />
+              </label>
+              <label>
+                <span id="secTargetLabel">Médecin / Service</span>
+                <select id="secTargetSelect"></select>
+              </label>
+            </div>
+            <div id="hospitalTriageRow" hidden>
+              <label>
+                <span>Niveau de triage (Hôpital)</span>
+                <select id="secPrioritySelect">
+                  <option value="normal">Normal — Consultation programmée</option>
+                  <option value="priority">Prioritaire — Femme enceinte / Senior</option>
+                  <option value="urgent">Urgent — Prise en charge immédiate</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="btn-primary">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Enregistrer &amp; Envoyer WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 1: Agenda -->
+      <section id="view-agenda" class="crm-panel" hidden>
+        <div class="panel-header">
+          <div>
+            <h2>Agenda des consultations</h2>
+            <p class="panel-sub">Gestion temps réel avec protection anti-chevauchement et journal d’audit.</p>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filtrer par statut">
+            <button class="filter-btn active" data-status="all" type="button">Tous</button>
+            <button class="filter-btn" data-status="confirmed" type="button">Confirmés</button>
+            <button class="filter-btn" data-status="completed" type="button">Terminés</button>
+            <button class="filter-btn" data-status="cancelled" type="button">Annulés</button>
+            <button class="filter-btn" data-status="no_show" type="button">No-show</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th>Créneau</th>
+                <th>Patient</th>
+                <th>Praticien &amp; Motif</th>
+                <th>WhatsApp</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="agendaTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Patients -->
+      <section id="view-patients" class="crm-panel" hidden>
+        <div class="panel-header">
+          <div>
+            <h2>Base Patients (CRM)</h2>
+            <p class="panel-sub">Consentement Loi 18-07, suivi des absences et contact WhatsApp direct.</p>
+          </div>
+          <div class="search-box">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="patientSearchInput" type="search" placeholder="Rechercher un patient ou numéro..." />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>WhatsApp (E.164)</th>
+                <th>Langue</th>
+                <th>No-shows</th>
+                <th>Consentement</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="patientsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Waitlist -->
+      <section id="view-waitlist" class="crm-panel" hidden>
+        <div class="panel-header">
+          <div>
+            <h2>Liste d’attente intelligente</h2>
+            <p class="panel-sub">Notifiez automatiquement les patients en attente dès qu’un créneau se libère.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Date souhaitée</th>
+                <th>Praticien</th>
+                <th>Statut</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="waitlistTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 4: Outbox & Audit -->
+      <section id="view-security" class="crm-split" hidden>
+        <div class="crm-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Outbox WhatsApp</h2>
+              <p class="panel-sub">File transactionnelle des confirmations et rappels 24h / 2h.</p>
+            </div>
+          </div>
+          <ul id="outboxList" class="feed-list"></ul>
+        </div>
+
+        <div class="crm-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Journal d’Audit (Loi 18-07)</h2>
+              <p class="panel-sub">Trace append-only de chaque action effectuée sur le cabinet.</p>
+            </div>
+          </div>
+          <ul id="auditList" class="feed-list"></ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal: Nouveau RDV -->
+  <div id="newApptModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Nouveau rendez-vous</h3>
+        <button id="btnCloseModal" class="icon-btn" type="button" aria-label="Fermer">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="newApptForm" class="modal-form">
+        <label>
+          <span>Patient <small class="field-hint">(Texte uniquement)</small></span>
+          <input id="inputPatientName" type="text" data-force-input="text-only" required placeholder="Ex: Samira Benkhelifa" />
+        </label>
+        <label>
+          <span>Numéro WhatsApp <small class="field-hint">(Chiffres uniquement)</small></span>
+          <input id="inputPatientPhone" type="tel" data-force-input="phone" required placeholder="+213550112233" />
+        </label>
+        <div class="form-row">
+          <label>
+            <span>Heure</span>
+            <input id="inputTime" type="time" value="11:00" required />
+          </label>
+          <label>
+            <span>Motif</span>
+            <select id="inputMotif"></select>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button id="btnCancelModal" class="btn-outline" type="button">Annuler</button>
+          <button class="btn-primary" type="submit">Confirmer le RDV</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/crm/crm.js"></script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 import { TimeSlot } from '../../types/booking.types.js';
 import { SupportedLanguage } from '../../types/i18n.types.js';
 import { dictionaries } from '../../i18n/index.js';
+import { initForceInputs } from '../utils/inputGuards.js';
 
 let currentLang: SupportedLanguage = 'fr';
 let selectedTime: string | null = null;
@@ -146,6 +147,7 @@ async function submitBooking(): Promise<void> {
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
+  initForceInputs(document);
   const dateInput = document.getElementById('appointmentDate') as HTMLInputElement;
   dateInput.value = new Date().toISOString().split('T')[0];
   dateInput.min = dateInput.value;

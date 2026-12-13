@@ -3,7 +3,7 @@ import { Appointment } from '../types/booking.types.js';
 
 let schedulerInterval: NodeJS.Timeout | null = null;
 
-// Registry of appointments to check (synced with BDD / store)
+// Registry of appointments to check (in-memory store)
 const activeAppointments: Appointment[] = [];
 
 export function registerAppointmentForReminders(appt: Appointment): void {

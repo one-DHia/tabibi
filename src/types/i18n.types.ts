@@ -13,14 +13,34 @@ export interface TranslationSchema {
     today: string;
   };
   home: {
+    badge: string;
     hero_title: string;
     hero_subtitle: string;
+    cta_signup: string;
+    cta_demo: string;
+    cta_login: string;
+    trust_free: string;
+    trust_no_overlap: string;
+    trust_law: string;
+    features_title: string;
     benefit_link_title: string;
     benefit_link_desc: string;
     benefit_reminder_title: string;
     benefit_reminder_desc: string;
-    cta_signup: string;
-    cta_login: string;
+    benefit_agenda_title: string;
+    benefit_agenda_desc: string;
+    benefit_security_title: string;
+    benefit_security_desc: string;
+    demo_title: string;
+    demo_subtitle: string;
+    demo_book_cta: string;
+    steps_title: string;
+    step_1_title: string;
+    step_1_desc: string;
+    step_2_title: string;
+    step_2_desc: string;
+    step_3_title: string;
+    step_3_desc: string;
   };
   auth: {
     login_title: string;
